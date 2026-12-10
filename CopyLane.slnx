@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/api/">
+    <Project Path="apps/api/CopyLane.Api/CopyLane.Api.csproj" />
+  </Folder>
+  <Folder Name="/core/">
+    <Project Path="core/CopyLane.Application/CopyLane.Application.csproj" />
+    <Project Path="core/CopyLane.Domain/CopyLane.Domain.csproj" />
+    <Project Path="core/CopyLane.Infrastructure/CopyLane.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/copylane.Api.Tests/copylane.Api.Tests.csproj" />
+    <Project Path="tests/copylane.Application.Tests/copylane.Application.Tests.csproj" />
+    <Project Path="tests/copylane.Domain.Tests/copylane.Domain.Tests.csproj" />
+    <Project Path="tests/copylane.Infrastructure.Tests/copylane.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
