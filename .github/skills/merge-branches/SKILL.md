@@ -1,75 +1,73 @@
-
 ---
 name: merge-branches
-description: Safely merge origin/main into staging, uat, and develop with verification and approval.
+description: Merge the latest main branch into staging, uat, and develop. Use when asked to merge branches, synchronize branches, or update environment branches.
 ---
 
 # Merge Branches
 
-Synchronize `origin/main` into `staging`, `uat`, then `develop`.
+Synchronize remote main into the target branches in this order:
 
-## Rules
-
-- Run sequentially; stop on any failure.
-- Never alter user changes: no stash, commit, discard, reset, or overwrite.
-- Never force push or run destructive Git commands without approval.
-- Never resolve conflicts automatically or continue after conflicts.
-- Never push without explicit approval.
-- Preserve and, when safe, restore the original branch/worktree state.
-- Do not claim success without verification.
+1. staging
+2. uat
+3. develop
 
 ## Workflow
 
-### 1. Pre-flight
+### 1. Pre-flight checks
 
-1. Record `git branch --show-current`.
-2. Run `git status --short --branch`.
-3. Stop if staged, unstaged, or untracked files exist.
-4. Run `git fetch origin --prune`.
-5. Verify remote branches `main`, `staging`, `uat`, and `develop`; stop if any is missing.
+- Run `git status`.
+- Stop if there are staged, unstaged, or untracked changes.
+- Run `git fetch origin`.
+- Verify all required remote branches exist.
+- Record the original branch.
 
 ### 2. Update main
 
-```sh
-git switch main
-git pull --ff-only origin main
-git rev-parse HEAD
-git rev-parse origin/main
-```
+- Run `git checkout main`.
+- Run `git pull --ff-only origin main`.
+- Stop if either command fails.
 
-Stop unless both revisions match.
+### 3. Process each target branch
 
-### 3. Process targets
+For each branch in the defined order:
 
-For `staging`, `uat`, `develop`, in that order:
+1. Checkout the target branch.
+2. Pull its latest changes using `git pull --ff-only origin <branch>`.
+3. Merge main using `git merge --no-ff origin/main`.
+4. If conflicts occur, stop and report conflicting files.
+5. Verify the merge using `git status` and `git log`.
+6. Ask the user for confirmation before pushing.
+7. Push using `git push origin <branch>`.
+8. Verify the remote branch is synchronized.
+9. Proceed to the next branch only after successful verification.
 
-```sh
-git switch <target>
-git pull --ff-only origin <target>
-git merge --no-ff origin/main
-git status
-git log -1 --oneline
-git diff origin/<target>..HEAD
-```
+### 4. Final verification
 
-On conflicts: stop, report conflicting files, and wait. Do not resolve or abort unless instructed.
+- Fetch remote updates.
+- Verify all processed branches are synchronized.
+- Restore the original branch if safe.
+- Report the final Git status.
 
-After verifying the merge, show the target and `git push origin <target>`, then ask for approval.
+## Safety Rules
 
-If approved:
+- Execute commands sequentially.
+- Never skip a target branch.
+- Never force push.
+- Never use `git reset --hard`.
+- Never discard user changes.
+- Never resolve conflicts automatically.
+- Stop immediately when a command fails.
+- Never push without explicit user approval.
+- Never claim success without verification.
 
-```sh
-git push origin <target>
-git fetch origin
-git rev-parse HEAD
-git rev-parse origin/<target>
-```
+## Execution Report
 
-Stop unless both revisions match. Continue only after push verification.
+Provide a summary:
 
-### 4. Finish
+| Branch | Merge | Push |
+|---|---|---|
+| staging | Status | Status |
+| uat | Status | Status |
+| develop | Status | Status |
 
-1. Fetch origin and verify all targets equal `origin/<target>`.
-2. Run `git status`.
-3. Return to the original branch if it is safe.
-4. Report commands, merge commits, conflicts/errors, unprocessed branches, push status, and final status.
+Include errors, conflicts, and skipped operations.
