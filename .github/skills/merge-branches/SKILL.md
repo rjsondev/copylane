@@ -24,22 +24,19 @@ Synchronize remote main into the target branches in this order:
 ### 2. Update main
 
 - Run `git checkout main`.
-- Run `git pull --ff-only origin main`.
+- Run `git pull origin main`.
 - Stop if either command fails.
 
 ### 3. Process each target branch
 
 For each branch in the defined order:
 
-1. Checkout the target branch.
-2. Pull its latest changes using `git pull --ff-only origin <branch>`.
-3. Merge main using `git merge --no-ff origin/main`.
-4. If conflicts occur, stop and report conflicting files.
-5. Verify the merge using `git status` and `git log`.
-6. Ask the user for confirmation before pushing.
-7. Push using `git push origin <branch>`.
-8. Verify the remote branch is synchronized.
-9. Proceed to the next branch only after successful verification.
+	- git checkout <branch>
+	- git pull origin <branch>
+	- git merge origin/main
+	- git push origin <branch>
+
+If conflicts occur, stop and report conflicting files. Verify the merge using `git status` and `git log`. Ask the user for confirmation before pushing. Verify the remote branch is synchronized, then proceed to the next branch only after successful verification.
 
 ### 4. Final verification
 
