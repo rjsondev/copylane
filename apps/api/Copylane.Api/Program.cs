@@ -51,6 +51,17 @@ try
         });
     });
 
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AngularClient", policy =>
+        {
+            policy
+                .WithOrigins("http://localhost:4200")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    });
+
     var app = builder.Build();
 
     // Configure the HTTP request pipeline.
@@ -59,6 +70,7 @@ try
         app.MapOpenApi();
     }
 
+    app.UseCors("AngularClient");
     app.UseHttpsRedirection();
     app.UseSerilogRequestLogging();
     app.UseExceptionHandler();
