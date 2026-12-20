@@ -9,27 +9,42 @@ import { ThemeService } from '../../core/theme.service';
       type="button"
       role="switch"
       [attr.aria-checked]="themeService.theme() === 'dark'"
-      [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      [attr.aria-label]="
+        themeService.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      "
       (click)="themeService.toggleTheme()"
-      class="flex min-h-9 items-center gap-2 rounded-md border border-gh-border-default bg-gh-canvas-default px-3 py-1.5 text-sm font-medium text-gh-text-default shadow-sm hover:border-gh-accent hover:text-gh-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+      class="flex size-9 items-center justify-center rounded-md border border-gh-border-default bg-gh-canvas-default text-gh-text-muted shadow-sm hover:border-gh-accent hover:text-gh-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
     >
       @if (themeService.theme() === 'dark') {
-        <span aria-hidden="true">Dark</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4"
+        >
+          <circle cx="12" cy="12" r="3.5"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
       } @else {
-        <span aria-hidden="true">Light</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4"
+        >
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+        </svg>
       }
-      <span
-        aria-hidden="true"
-        class="relative h-5 w-9 rounded-full bg-gh-border-default transition-colors"
-        [class.bg-gh-accent]="themeService.theme() === 'dark'"
-      >
-        <span
-          class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform"
-          [class.translate-x-4]="themeService.theme() === 'dark'"
-        ></span>
-      </span>
     </button>
-  `
+  `,
 })
 export class ThemeSwitch {
   protected readonly themeService = inject(ThemeService);

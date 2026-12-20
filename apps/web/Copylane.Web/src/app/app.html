@@ -1,19 +1,7 @@
-<div class="min-h-dvh bg-gh-canvas-default text-gh-text-default">
-  <header class="border-b border-gh-border-default bg-gh-canvas-default">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-      <span class="text-lg font-semibold">{{ title() }}</span>
-      <app-theme-switch />
-    </div>
-  </header>
-
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <section class="rounded-md border border-gh-border-default bg-gh-canvas-subtle p-5 shadow-sm">
-      <h1 class="text-3xl font-semibold tracking-tight">{{ title() }}</h1>
-      <p class="mt-2 text-sm leading-6 text-gh-text-muted">
-        GitHub-inspired dashboard theme
-      </p>
-    </section>
+<div class="flex min-h-dvh flex-col bg-gh-canvas-default text-gh-text-default">
+  <app-navbar />
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    <router-outlet />
   </main>
-
-  <router-outlet />
+  <app-footer />
 </div>
