@@ -1,0 +1,37 @@
+<header class="border-b border-gh-border-default bg-gh-canvas-default">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      routerLink="/"
+      class="flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+    >
+      <img
+        src="/copylane_title_light.jpg"
+        alt="Copylane"
+        class="h-10 w-auto object-contain dark:hidden"
+      />
+      <img
+        src="/copylane_title_dark.png"
+        alt="Copylane"
+        class="hidden h-10 w-auto object-contain dark:block"
+      />
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-2">
+      <a
+        routerLink="/"
+        routerLinkActive="border-gh-accent bg-gh-canvas-subtle text-gh-accent"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="rounded-md border border-transparent px-3 py-2 text-sm font-medium text-gh-text-muted hover:border-gh-border-default hover:bg-gh-canvas-subtle hover:text-gh-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/events"
+        routerLinkActive="border-gh-accent bg-gh-canvas-subtle text-gh-accent"
+        class="rounded-md border border-transparent px-3 py-2 text-sm font-medium text-gh-text-muted hover:border-gh-border-default hover:bg-gh-canvas-subtle hover:text-gh-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+      >
+        Events
+      </a>
+      <app-theme-switch />
+    </nav>
+  </div>
+</header>

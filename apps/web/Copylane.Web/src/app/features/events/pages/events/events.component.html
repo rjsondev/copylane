@@ -1,0 +1,32 @@
+<section aria-labelledby="events-heading">
+  <h1 id="events-heading" class="text-3xl font-semibold tracking-tight">Events</h1>
+
+  @if (events$ | async; as events) {
+    @if (events.length > 0) {
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (event of events; track event.id) {
+          <app-event-card [event]="event" />
+        }
+      </div>
+    } @else {
+      <div
+        class="mt-6 rounded-md border border-gh-border-default bg-gh-canvas-subtle p-5 text-gh-text-muted"
+      >
+        No published events are available.
+      </div>
+    }
+  } @else {
+    @if (isLoading()) {
+      <div
+        role="status"
+        class="mt-6 rounded-md border border-gh-border-default bg-gh-canvas-subtle p-5 text-gh-text-muted"
+      >
+        Loading events...
+      </div>
+    } @else if (errorMessage(); as message) {
+      <div role="alert" class="mt-6 rounded-md border border-danger-red p-5 text-danger-red">
+        {{ message }}
+      </div>
+    }
+  }
+</section>
