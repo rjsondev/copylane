@@ -1,70 +1,75 @@
 ---
 name: merge-branches
-description: Merge the latest main branch into staging, uat, and develop. Use when asked to merge branches, synchronize branches, or update environment branches.
+description: Merge origin/main into staging, uat, and develop, with pre-flight checks and verified pushes.
 ---
 
 # Merge Branches
 
-Synchronize remote main into the target branches in this order:
+Synchronize `origin/main` into `staging`, `uat`, and `develop`, in that order.
 
-1. staging
-2. uat
-3. develop
+## Pre-flight
 
-## Workflow
+Before changes:
 
-### 1. Pre-flight checks
+1. Record the starting branch and run `git status --short --branch`.
+2. Stop for staged, unstaged, or untracked changes.
+3. Run `git fetch origin --prune`.
+4. Verify `origin/main`, `origin/staging`, `origin/uat`, and `origin/develop` exist.
+5. Record the starting branch/commit. Pre-flight checks verify repository safety and required refs; they do not merge or push.
 
-- Run `git status`.
-- Stop if there are staged, unstaged, or untracked changes.
-- Run `git fetch origin`.
-- Verify all required remote branches exist.
-- Record the original branch.
+Stop immediately for any failed command or missing branch.
 
-### 2. Update main
+## Execution
 
-- Run `git checkout main`.
-- Run `git pull origin main`.
-- Stop if either command fails.
+Use one approved terminal/PowerShell call for the bounded Git workflow instead of splitting routine Git operations across repeated approval prompts. Execute sequentially:
 
-### 3. Process each target branch
+```powershell
+git switch main
+git pull --ff-only origin main
 
-For each branch in the defined order:
+foreach ($branch in @("staging", "uat", "develop")) {
+  git switch $branch
+  git pull --ff-only origin $branch
+  git merge --no-edit origin/main
+  if ($LASTEXITCODE -ne 0) { break }
+}
+```
 
-	- git checkout <branch>
-	- git pull origin <branch>
-	- git merge origin/main
-	- git push origin <branch>
+Do not continue after a conflict or command failure.
 
-If conflicts occur, stop and report conflicting files. Verify the merge using `git status` and `git log`. Ask the user for confirmation before pushing. Verify the remote branch is synchronized, then proceed to the next branch only after successful verification.
+## Push Approval
 
-### 4. Final verification
+- An explicit merge/push request already authorizes the complete three-branch push.
+- Otherwise, ask once before the first push: "Push staging, uat, and develop if all merges succeed?"
+- Never ask again for each branch.
+- Do not infer approval from unrelated chat or tool actions.
 
-- Fetch remote updates.
-- Verify all processed branches are synchronized.
-- Restore the original branch if safe.
-- Report the final Git status.
+After approval, push and verify sequentially:
 
-## Safety Rules
+```text
+git push origin <branch>
+git fetch origin
+git rev-list --left-right --count origin/<branch>...<branch>
+```
 
-- Execute commands sequentially.
-- Never skip a target branch.
-- Never force push.
-- Never use `git reset --hard`.
-- Never discard user changes.
-- Never resolve conflicts automatically.
-- Stop immediately when a command fails.
-- Never push without explicit user approval.
-- Never claim success without verification.
+The result must be `0<TAB>0`. If a push fails, stop; do not fall back to force push or skip branches.
 
-## Execution Report
+## Safety
 
-Provide a summary:
+- Never force push, reset hard, discard changes, or resolve conflicts automatically.
+- Never run a push without explicit approval.
+- Never skip a branch after a merge/push failure.
+- If conflicts occur, stop and report conflicting files.
+- Restore the starting branch only after the workflow and verification finish; use `git switch <starting-branch>`.
 
-| Branch | Merge | Push |
-|---|---|---|
-| staging | Status | Status |
-| uat | Status | Status |
-| develop | Status | Status |
+## Report
 
-Include errors, conflicts, and skipped operations.
+Summarize:
+
+| Branch | Merge | Push | Verified |
+|---|---|---|---|
+| staging | ... | ... | ... |
+| uat | ... | ... | ... |
+| develop | ... | ... | ... |
+
+Include conflicts, failed commands, skipped operations, and final status.
