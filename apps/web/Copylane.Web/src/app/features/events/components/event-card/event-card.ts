@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { EventItem } from '../../../features/events/models/event-item.model';
+import { EventItem } from '../../models/event-item.model';
 
 @Component({
   selector: 'app-event-card',

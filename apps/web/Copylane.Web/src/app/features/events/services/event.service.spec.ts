@@ -1,17 +1,13 @@
-import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 
-import { EVENT_API_BASE_URL } from '../config/event-api.config';
 import { EventService } from './event.service';
 
 describe('EventService', () => {
   let service: EventService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), { provide: EVENT_API_BASE_URL, useValue: '/api/events' }],
-    });
+    TestBed.configureTestingModule({});
     service = TestBed.inject(EventService);
   });
 

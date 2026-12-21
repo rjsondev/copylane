@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
-import { EventService } from '../../../../core/services/event.service';
+import { EventService } from '../../services/event.service';
 import { EventsComponent } from './events.component';
 
 describe('EventsComponent', () => {

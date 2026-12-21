@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { FooterComponent } from './shared/components/footer/footer';
-import { NavbarComponent } from './shared/components/navbar/navbar';
+import { FooterComponent } from './layout/footer/footer';
+import { NavbarComponent } from './layout/navbar/navbar';
 
 @Component({
   selector: 'app-root',

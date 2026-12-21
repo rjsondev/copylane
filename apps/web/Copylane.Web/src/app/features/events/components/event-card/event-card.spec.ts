@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { EventItem } from '../../../features/events/models/event-item.model';
+import { EventItem } from '../../models/event-item.model';
 import { EventCardComponent } from './event-card';
 
 describe('EventCardComponent', () => {

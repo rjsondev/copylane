@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { EVENT_API_BASE_URL } from './core/config/event-api.config';
+import { EVENT_API_BASE_URL } from './features/events/config/event-api.config';
 
 export const appConfig: ApplicationConfig = {
   providers: [

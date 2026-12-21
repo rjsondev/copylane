@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
 
-import { EventService } from '../../../../core/services/event.service';
+import { EventService } from '../../services/event.service';
 import { EventItem } from '../../models/event-item.model';
 
 @Component({

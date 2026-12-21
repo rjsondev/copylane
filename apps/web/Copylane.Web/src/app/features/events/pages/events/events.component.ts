@@ -2,8 +2,8 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { catchError, Observable, of, shareReplay, tap } from 'rxjs';
 
-import { EventService } from '../../../../core/services/event.service';
-import { EventCardComponent } from '../../../../shared/components/event-card/event-card';
+import { EventCardComponent } from '../../components/event-card/event-card';
+import { EventService } from '../../services/event.service';
 import { EventItem } from '../../models/event-item.model';
 
 @Component({
