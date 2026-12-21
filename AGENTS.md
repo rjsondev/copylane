@@ -6,6 +6,7 @@ Before making code changes, check the `.github/instructions/` directory and appl
 - **Frontend / UI:** Read `.github/instructions/architecture-frontend.instructions.md`
 - **Backend / API:** Read `.github/instructions/architecture-backend.instructions.md`
 - **Testing:** Read `.github/instructions/testing.instructions.md`
+- **Theme / Styling:** Read `.github/instructions/theme-spec.instructions.md` for `apps/web/Copylane.Web/**`
 
 ## Rules
 - Follow all conventions, naming patterns, and constraints defined in those `.github/instructions/*.instructions.md` files.
