@@ -17,31 +17,42 @@ Before changes:
 
 ## Structure
 
-Place code under `src/app/`:
+Place code under `src/` and use the following application structure:
 
 ```text
-core/
-  guards/
-  interceptors/
-  services/
-  config/
-  models/
-shared/
-  components/
-  pipes/
-layout/
-features/
-  <feature-name>/
-    components/
-    pages/
-    models/
-    services/
-    <feature-name>.routes.ts
+src/
+├── environments/                  # API URLs & environment configs
+└── app/
+    ├── core/                      # App-wide singletons & infrastructure
+    │   ├── auth/                  # Auth service, token storage, login state
+    │   ├── guards/                # Global route guards (e.g., authGuard)
+    │   ├── interceptors/          # HTTP interceptors (JWT, error handling)
+    │   ├── layout/                # Shell components (navbar, sidebar, footer)
+    │   ├── models/                # Global interfaces & API response wrappers
+    │   └── services/              # App-wide services (logger, config, storage)
+    │
+    ├── shared/                    # Stateless, reusable UI building blocks
+    │   ├── components/            # Dumb UI components (buttons, modals, tables)
+    │   ├── directives/            # Custom attribute/structural directives
+    │   ├── pipes/                 # Custom formatting pipes
+    │   └── utils/                 # Pure helper functions & custom validators
+    │
+    ├── features/                  # Business domains (lazy-loaded)
+    │   └── [feature-name]/        # e.g., inventory/, orders/, users/
+    │       ├── components/        # Feature-specific dumb UI components
+    │       ├── models/            # Feature DTOs, interfaces, & enums
+    │       ├── pages/             # Smart routed container components
+    │       ├── services/          # Feature-specific API calls & Signal state
+    │       └── [feature].routes.ts # Lazy-loaded route definitions
+    │
+    ├── app.component.ts           # Root shell
+    ├── app.config.ts              # Global providers (provideRouter, provideHttpClient)
+    └── app.routes.ts              # Top-level lazy-loaded feature routes
 ```
 
-- `core/`: application-wide infrastructure and singleton concerns.
-- `shared/`: domain-neutral components and stateless transformations.
-- `layout/`: application shell and structural composition.
+- `src/environments/`: environment-specific API URLs and configuration.
+- `core/`: application-wide infrastructure and singleton concerns, including authentication and the application layout shell.
+- `shared/`: domain-neutral components, directives, pipes, utilities, and stateless transformations.
 - `features/`: domain use cases, pages, models, routes, API services, and feature state.
 
 Do not create folders or abstractions before they have a clear responsibility. Existing structure takes precedence unless it conflicts with these boundaries.
@@ -49,15 +60,15 @@ Do not create folders or abstractions before they have a clear responsibility. E
 ## Principles
 
 - Feature-first: keep business areas isolated under `features/`.
-- Separation of concerns: infrastructure, UI primitives, layout, and domain logic have distinct owners.
-- One-directional dependencies: features may use `core`, `shared`, and `layout`; infrastructure and shared code must not depend on features.
+- Separation of concerns: infrastructure, UI primitives, application layout, and domain logic have distinct owners.
+- One-directional dependencies: features may use `core` and `shared`; infrastructure and shared code must not depend on features.
 - Reuse only stable, cross-feature behavior.
 - Route-level boundaries: feature routes belong in the feature and should be lazy-loaded.
 - Minimal abstractions: prefer straightforward components and services over stores or frameworks until real complexity requires them.
 
 ## Core
 
-Contain authentication/session state, API configuration, HTTP client setup, interceptors, application models, theme infrastructure, and route guards.
+Contain authentication/session state, API configuration, HTTP client setup, interceptors, application models, theme infrastructure, route guards, and application shell layout.
 
 - Configure `HttpClient` once in application configuration.
 - Keep HTTP calls in typed injectable API services.
@@ -70,10 +81,11 @@ Contain authentication/session state, API configuration, HTTP client setup, inte
 Create domain-neutral, presentation-focused components with typed inputs and outputs. Shared components must not contain feature-specific models or business rules.
 
 Use pipes only for lightweight, deterministic presentation transforms.
+Use directives only for reusable presentation behavior and utilities only for pure, framework-independent helpers or custom validators.
 
 ## Layout
 
-Keep navbar, header, footer, sidebar, theme switching, page containers, and `RouterOutlet` composition in `layout/`.
+Keep navbar, header, footer, sidebar, theme switching, page containers, and `RouterOutlet` composition in `core/layout/`.
 
 Layout components handle framing, not domain business logic. Navigation must support active states, keyboard use, and small screens.
 
