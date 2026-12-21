@@ -1,0 +1,53 @@
+<section aria-labelledby="event-heading">
+  @if (event$ | async; as event) {
+    <article>
+      <a
+        routerLink="/events"
+        class="text-sm font-medium text-gh-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+      >
+        &larr; Back to events
+      </a>
+      <img
+        [src]="event.imageUrl"
+        [alt]="event.title"
+        class="mt-5 h-72 w-full rounded-md border border-gh-border-default object-cover sm:h-96"
+      />
+      <div class="mt-6 max-w-3xl">
+        <p class="text-xs font-medium text-gh-text-muted">
+          {{ event.publishedDate | date: 'MMMM d, yyyy' : 'UTC' }}
+        </p>
+        <h1 id="event-heading" class="mt-2 text-3xl font-semibold tracking-tight">
+          {{ event.title }}
+        </h1>
+        <p class="mt-4 text-base leading-7 text-gh-text-muted">{{ event.description }}</p>
+        <p class="mt-6 text-base leading-7 text-gh-text-default">{{ event.content }}</p>
+      </div>
+    </article>
+  } @else {
+    @if (isLoading()) {
+      <div
+        role="status"
+        class="rounded-md border border-gh-border-default bg-gh-canvas-subtle p-5 text-gh-text-muted"
+      >
+        Loading event...
+      </div>
+    } @else if (errorMessage(); as message) {
+      <div role="alert" class="rounded-md border border-danger-red p-5 text-danger-red">
+        {{ message }}
+      </div>
+    } @else if (invalidId()) {
+      <div class="rounded-md border border-gh-border-default bg-gh-canvas-subtle p-5">
+        <h1 id="event-heading" class="text-3xl font-semibold tracking-tight">Event not found</h1>
+        <p class="mt-2 text-sm leading-6 text-gh-text-muted">
+          This event ID is invalid or the event is no longer published.
+        </p>
+        <a
+          routerLink="/events"
+          class="mt-4 inline-flex text-sm font-medium text-gh-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+        >
+          Back to events
+        </a>
+      </div>
+    }
+  }
+</section>

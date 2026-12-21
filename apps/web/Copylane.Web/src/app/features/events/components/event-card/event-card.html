@@ -1,0 +1,21 @@
+<article
+  class="h-full overflow-hidden rounded-md border border-gh-border-default bg-gh-canvas-subtle shadow-sm"
+>
+  <img [src]="event().imageUrl" [alt]="event().title" class="h-48 w-full object-cover" />
+  <div class="p-5">
+    <p class="text-xs font-medium text-gh-text-muted">
+      {{ event().publishedDate | date: 'MMM d, yyyy' : 'UTC' }}
+    </p>
+    <h2 class="mt-2 text-xl font-semibold">
+      <a
+        [routerLink]="['/events', event().id]"
+        class="text-gh-text-default hover:text-gh-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gh-accent"
+      >
+        {{ event().title }}
+      </a>
+    </h2>
+    <p class="mt-2 line-clamp-3 text-sm leading-6 text-gh-text-muted">
+      {{ event().description }}
+    </p>
+  </div>
+</article>

@@ -37,9 +37,7 @@ export class ThemeService {
     }
 
     if (defaultView && typeof defaultView.matchMedia === 'function') {
-      return defaultView.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      return defaultView.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
     return 'light';
